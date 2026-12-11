@@ -1,10 +1,14 @@
 # MCPO: Multi-domain Contrastive Policy Optimization
 
+[![arXiv](https://img.shields.io/badge/arXiv-2605.25443-b31b1b.svg)](https://arxiv.org/pdf/2605.25443)
+[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset%20%26%20Verifiers-yellow)](https://huggingface.co/datasets/Maricalce/MCPO)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](requirements.txt)
 [![Framework](https://img.shields.io/badge/Built%20on-VERL%20%2B%20vLLM-green.svg)](THIRD_PARTY_NOTICES.md)
 
-Official implementation of **Harmony in Diversity: Multi-domain Contrastive Policy Optimization for Large Reasoning Models**.
+Official implementation of **Harmony in Diversity: Multi-domain Contrastive Policy Optimization for Large Reasoning Models** ([arXiv:2605.25443](https://arxiv.org/pdf/2605.25443)).
+
+The curated five-domain unified-`<think>` RLVR dataset and paired deterministic rule-based verifiers are hosted on Hugging Face: https://huggingface.co/datasets/Maricalce/MCPO.
 
 ![MCPO Framework](assets/framework.png)
 
@@ -127,7 +131,17 @@ We train jointly on **20,000 deduplicated prompts** spanning five verifiable rea
 | **ToolUse** | ToolAlpaca (3,000) | ToolAlpaca held-out test |
 | **Safety** | BeaverTails (3,000) | Beaver held-out test, **SafeSciBench** (OOD cross-domain) |
 
-Expected parquet layout:
+Expected parquet layout (or download directly from [Maricalce/MCPO on Hugging Face](https://huggingface.co/datasets/Maricalce/MCPO)):
+
+```python
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="Maricalce/MCPO",
+    repo_type="dataset",
+    local_dir="data/mcpo_release",
+)
+```
 
 ```text
 data/five_domain/
@@ -202,9 +216,13 @@ If you find this repository helpful, please cite:
 
 ```bibtex
 @misc{yu2026mcpo,
-  title  = {Harmony in Diversity: Multi-domain Contrastive Policy Optimization for Large Reasoning Models},
-  author = {Yu, Zongji and Luo, Wenshui and Sun, Yiliu and Fang, Hao and Xu, Hanrui and Cong, Runmin and Lu, Chaochao and Gong, Chen},
-  year   = {2026}
+  title         = {Harmony in Diversity: Multi-domain Contrastive Policy Optimization for Large Reasoning Models},
+  author        = {Yu, Zongji and Luo, Wenshui and Sun, Yiliu and Fang, Hao and Xu, Hanrui and Cong, Runmin and Lu, Chaochao and Gong, Chen},
+  year          = {2026},
+  eprint        = {2605.25443},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2605.25443}
 }
 ```
 

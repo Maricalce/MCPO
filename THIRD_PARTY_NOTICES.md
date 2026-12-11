@@ -10,7 +10,7 @@ and its DAPO recipe, retained under the Apache-2.0 License declared by the upstr
 - License: Apache License 2.0
 - Local additions and modifications:
   - Added `verl/trainer/ppo/gradient_mcpo.py` implementing entropy-guided reasoning segmentation, bounded age-filtered FIFO source bank, and signed pair selection.
-  - Extended `verl/workers/actor/dp_actor.py` and `verl/workers/config/actor.py` with interior `<think>...</think>` filtering, top-$`k`$ pre-readout semantic-gradient contraction, EMA-centered unit-hypersphere contrastive objectives ($`\mathcal{L}_{\mathrm{c}}`$ and $`\mathcal{L}_{\mathrm{i}}`$), and online hidden-gradient probes.
+  - Extended `verl/workers/actor/dp_actor.py` and `verl/workers/config/actor.py` with interior `<think>...</think>` filtering, top-k pre-readout semantic-gradient contraction, EMA-centered unit-hypersphere contrastive objectives (cross-domain and intra-domain), and online hidden-gradient probes.
   - Extended `verl/trainer/ppo/ray_trainer.py`, `verl/trainer/main_ppo.py`, and `verl/utils/reward_score/` with five-domain verifiable reward dispatch and per-benchmark `n_by_data_source` validation sampling.
 
 ## Models and Datasets

@@ -1,0 +1,45 @@
+# Reference configuration: MCPO-GRPO on Qwen3-4B (8xH200 GPUs, 8K response cap)
+model:
+  path: Qwen/Qwen3-4B
+  max_prompt_length: 2048
+  max_response_length: 8192
+
+rl:
+  algorithm: grpo
+  loss_agg_mode: token-mean
+  use_kl_loss: false
+  use_kl_in_reward: false
+  clip_ratio_low: 0.20
+  clip_ratio_high: 0.20
+  clip_ratio_c: 3.0
+  entropy_coeff: 0.0
+  train_batch_size: 128
+  ppo_mini_batch_size: 64
+  ppo_micro_batch_size_per_gpu: 2
+  group_size: 8
+  learning_rate: 1.0e-6
+  lr_scheduler: cosine
+  lr_warmup_steps: 10
+  total_training_steps: 300
+  rollout_temperature: 1.0
+
+mcpo:
+  enable: true
+  interaction_mode: semantic_gradient
+  positive_only: true
+  entropy_source: old_policy
+  entropy_quantile: 0.80
+  max_segments: 16
+  min_segment_tokens: 8
+  interior_think_only: true
+  residual_topk: 32
+  relation_keep_ratio: 0.20
+  temperature: 0.25
+  ema_decay: 0.99
+  lambda_cross: 0.20
+  lambda_in: 0.05
+  bank_capacity_per_domain: 32
+  max_policy_age: 4
+  prefill_responses_per_rank: 8
+  candidates_per_scope: 16
+  probe_interval: 2

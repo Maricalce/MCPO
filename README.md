@@ -18,12 +18,12 @@ Multi-domain Reinforcement Learning with Verifiable Rewards (RLVR) mixes heterog
 
 **MCPO** converts both polarities into active policy optimization signals through three integrated components:
 
-1. **Entropy-Guided Reasoning Segmentation**: Partitions interior `<think>...</think>` traces into disjoint reasoning segments at high-entropy decision forks ($H_t \ge Q_{q_H}(\{H_j\})$), stripping template wrappers and filtering empty non-thinking traces so contrastive supervision acts purely on substantive reasoning steps.
-2. **Pre-Readout Semantic-Gradient Polarity Discovery**: Approximates full-parameter segment interactions online via top-$k$ vocabulary residual contraction through the output head $\mathbf{W}_{\mathrm{head}}$ onto the final RMSNorm scale (retaining $99.98\%$ probability mass under $<18\text{ MiB}$ per-GPU source-bank memory), mining verified positive-advantage *mutually augmented examples* across distinct prompts ($p(v) \ne p(u)$).
-3. **EMA-Centered Unit-Hypersphere Contrastive Objectives**: Jointly optimizes cross-domain compatibility ($\mathcal{L}_{\mathrm{c}}$) and intra-domain discriminability ($\mathcal{L}_{\mathrm{i}}$) on the centered unit hypersphere $\mathbb{S}^{H-1}$, unfolding Base representation cone collapse ($R_1: 0.42 \to 0.12$), preserving $91.7\%$ domain separability, and organically orchestrating four harmony-in-diversity regimes (*share-to-specialize*, *synergize*, *bridge*, and *decouple*).
+1. **Entropy-Guided Reasoning Segmentation**: Partitions interior `<think>...</think>` traces into disjoint reasoning segments at high-entropy decision forks ($`H_t \ge Q_{q_H}(\{H_j\})`$), stripping template wrappers and filtering empty non-thinking traces so contrastive supervision acts purely on substantive reasoning steps.
+2. **Pre-Readout Semantic-Gradient Polarity Discovery**: Approximates full-parameter segment interactions online via top-$`k`$ vocabulary residual contraction through the output head $`\mathbf{W}_{\mathrm{head}}`$ onto the final RMSNorm scale (retaining 99.98% probability mass under <18 MiB per-GPU source-bank memory), mining verified positive-advantage *mutually augmented examples* across distinct prompts ($`p(v) \neq p(u)`$).
+3. **EMA-Centered Unit-Hypersphere Contrastive Objectives**: Jointly optimizes cross-domain compatibility ($`\mathcal{L}_{\mathrm{c}}`$) and intra-domain discriminability ($`\mathcal{L}_{\mathrm{i}}`$) on the centered unit hypersphere $`\mathbb{S}^{H-1}`$, unfolding Base representation cone collapse ($`R_1: 0.42 \to 0.12`$), preserving 91.7% domain separability, and organically orchestrating four harmony-in-diversity regimes (*share-to-specialize*, *synergize*, *bridge*, and *decouple*).
 
 ![Motivation for MCPO](assets/motivation.png)
-*Pre-aggregation cancellation in multi-domain RL: (a) directed signed domain interactions (green: supportive, blue: competing), (b) 97% cancellation between $+M_p^+$ and $-M_p^-$ upon prompt-level aggregation, and (c) domain-specific active response token ratios across training.*
+<em>Pre-aggregation cancellation in multi-domain RL: (a) directed signed domain interactions (green: supportive, blue: competing), (b) 97% cancellation between $`+M_p^+`$ and $`-M_p^-`$ upon prompt-level aggregation, and (c) domain-specific active response token ratios across training.</em>
 
 ## Main Results
 
@@ -113,7 +113,7 @@ cd ../..
 bash scripts/apply_verl_patch.sh third_party/verl
 ```
 
-Verify the standalone MCPO core primitives and mathematical guarantees (exact segment decomposition, empty-`<think>` filtering, top-$k$ semantic-gradient contraction, and zero radial gradient on $\mathbb{S}^{H-1}$):
+Verify the standalone MCPO core primitives and mathematical guarantees (exact segment decomposition, empty-`<think>` filtering, top-$`k`$ semantic-gradient contraction, and zero radial gradient on $`\mathbb{S}^{H-1}`$):
 
 ```bash
 python tests/test_mcpo_core.py
@@ -200,7 +200,7 @@ bash scripts/train_pure_dapo_8b.sh
 *MCPO training dynamics: (a) sustained higher policy entropy and 5.5× faster sample efficiency over DAPO, (b) four emergent harmony-in-diversity interaction regimes, and (c) smooth loss convergence with expanding centered cosine margin.*
 
 ![Hypersphere Geometry](assets/hypersphere_evolution.png)
-*EMA-centered unit-hypersphere evolution from Base Model to After MCPO: positive/negative $\ell_2$ contrast margin doubles ($+0.504 \to +1.137$), global cone collapse unfolds $3.5\times$ ($R_1: 0.42 \to 0.12$), and five-domain linear separability remains at $91.7\%$.*
+<em>EMA-centered unit-hypersphere evolution from Base Model to After MCPO: positive/negative $`\ell_2`$ contrast margin doubles ($`+0.504 \to +1.137`$), global cone collapse unfolds 3.5× ($`R_1: 0.42 \to 0.12`$), and five-domain linear separability remains at 91.7%.</em>
 
 Analyze saved segment representation snapshots (`.npz`) with:
 
